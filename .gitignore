@@ -48,3 +48,8 @@ supabase/.branches/
 /tmp/
 /docs/previews/
 firebase_config.xml
+
+# APNs keys, Firebase Admin SDK credentials and shell environment files
+*.p8
+*adminsdk*.json
+.envrc

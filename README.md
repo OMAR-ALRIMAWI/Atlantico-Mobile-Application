@@ -1,12 +1,30 @@
 # Atlantico Mobile Application
 
-![Flutter](https://img.shields.io/badge/Flutter-mobile-02569B)
-![Dart](https://img.shields.io/badge/Dart-language-0175C2)
+[![Flutter CI](https://github.com/OMAR-ALRIMAWI/Atlantico-Mobile-Application/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/OMAR-ALRIMAWI/Atlantico-Mobile-Application/actions/workflows/flutter-ci.yml)
+![Flutter](https://img.shields.io/badge/Flutter-3.47.9-02569B)
+![Dart](https://img.shields.io/badge/Dart-3.13.7-0175C2)
+![Riverpod](https://img.shields.io/badge/Riverpod-state_management-0553B1)
 ![Supabase](https://img.shields.io/badge/Supabase-backend-3FCF8E)
 
 ## Project overview
 
-Atlantico is a Flutter marketplace for browsing local goods and services, publishing listings, and contacting sellers. This portfolio snapshot includes the mobile application and the Supabase schema that supports its live workflows.
+Atlantico is a mobile marketplace built with Flutter for finding local goods and services, managing listings, and contacting sellers. This public portfolio release includes the application, Supabase migrations, and automated tests. Explore the interface with synthetic demo data or connect a Supabase project you control.
+
+## Project status
+
+These results were recorded while preparing this public release. Current CI results are available through the badge above.
+
+| Verification | Recorded result |
+| --- | --- |
+| Flutter tests | 217 passed |
+| Opt-in screenshot export test | 1 skipped |
+| Supabase migrations | 10 applied in the local SQL harness |
+| Local authorization and schema assertions | 343 passed |
+| Android debug APK | Built successfully with demo configuration |
+| Android emulator launch | Not fully verified, emulator boot timed out |
+| Hosted authentication workflows | Not fully verified |
+| Push notification delivery | Not fully verified |
+| iOS build and execution | Not fully verified |
 
 ## About Atlantico
 
@@ -45,6 +63,17 @@ The live chat adapter uses Supabase RPCs and Realtime to load conversations and 
 
 `lib/main.dart` selects demo or live dependencies. The router lives under `lib/app/`. Feature folders hold screens, providers, view models, and repository implementations. Shared configuration, localization, theme, and preferences are under `lib/core/`.
 
+```mermaid
+flowchart TD
+    UI[Flutter screens and GoRouter] --> State[Riverpod providers and view models]
+    State --> Repositories[Feature repositories]
+    Repositories --> Demo[Local demo data]
+    Repositories --> Live[Supabase adapters]
+    Live --> Backend[Auth, Postgres, Storage and Realtime]
+```
+
+Supabase adapters handle backend access behind feature repository interfaces. Database policies and RPC permissions enforce account ownership and conversation membership.
+
 ## Supabase integration
 
 Apply the checked-in migrations in order to a Supabase project you control. They define marketplace data, listing images, owner and messaging RPCs, reference data, authorization policies, and push registration tables. See the [backend setup guide](docs/backend.md) for authentication redirects and push configuration.
@@ -62,23 +91,32 @@ Apply the checked-in migrations in order to a Supabase project you control. They
 
 ## Screenshots
 
-These are existing captures of the application with demo content. They may differ from the current appearance.
+Existing application captures show synthetic demo content. Their appearance may differ from the current build.
 
-| Sign-in | Marketplace | Category results |
-| --- | --- | --- |
-| ![Sign-in screen](docs/screenshots/login.png) | ![Marketplace home](docs/screenshots/marketplace.png) | ![Category results](docs/screenshots/category-listings.png) |
+<p align="center"><a href="docs/screenshots/login.png"><img src="docs/screenshots/login.png" width="220" alt="Sign-in"></a><br><em>Sign-in</em></p>
 
-| My Listings | Listing photo step | Account |
-| --- | --- | --- |
-| ![My Listings screen](docs/screenshots/my-listings.png) | ![Listing photo step](docs/screenshots/create-listing.png) | ![Demo account screen](docs/screenshots/account.png) |
+<p align="center"><a href="docs/screenshots/marketplace.png"><img src="docs/screenshots/marketplace.png" width="220" alt="Marketplace"></a><br><em>Marketplace</em></p>
 
-| Listing preview | Demo conversation |
-| --- | --- |
-| ![Listing preview](docs/screenshots/listing-preview.png) | ![Demo conversation](docs/screenshots/messaging.png) |
+<p align="center"><a href="docs/screenshots/category-listings.png"><img src="docs/screenshots/category-listings.png" width="220" alt="Category results"></a><br><em>Category results</em></p>
+
+<p align="center"><a href="docs/screenshots/my-listings.png"><img src="docs/screenshots/my-listings.png" width="220" alt="My Listings"></a><br><em>My Listings</em></p>
+
+<p align="center"><a href="docs/screenshots/create-listing.png"><img src="docs/screenshots/create-listing.png" width="220" alt="Create listing photos"></a><br><em>Create listing photos</em></p>
+
+<p align="center"><a href="docs/screenshots/account.png"><img src="docs/screenshots/account.png" width="220" alt="Account"></a><br><em>Account</em></p>
+
+<p align="center"><a href="docs/screenshots/listing-preview.png"><img src="docs/screenshots/listing-preview.png" width="220" alt="Listing preview"></a><br><em>Listing preview</em></p>
+
+<p align="center"><a href="docs/screenshots/messaging.png"><img src="docs/screenshots/messaging.png" width="220" alt="Demo conversation"></a><br><em>Demo conversation</em></p>
 
 ## Installation
 
-Install Flutter with Dart 3.10 or newer and set up Android Studio or, for iOS, Xcode on macOS. Use `flutter doctor` to check the platform toolchain.
+Use Flutter 3.47.9 stable with its bundled Dart 3.13.7 SDK to match the verified release and CI. The package declares Dart 3.10 or newer. Set up Android Studio or, for iOS, Xcode on macOS, then use `flutter doctor` to check the platform toolchain.
+
+```sh
+git clone https://github.com/OMAR-ALRIMAWI/Atlantico-Mobile-Application.git
+cd Atlantico-Mobile-Application
+```
 
 ```sh
 flutter pub get
@@ -109,9 +147,13 @@ flutter analyze
 flutter test
 ```
 
+The Flutter CI workflow runs dependency resolution, formatting, analysis, and unit/widget tests on pushes to main and pull requests targeting main. It uses read-only repository permissions. These tests use local fixtures and require no hosted credentials.
+
 Device integration tests live under `integration_test/`. Select a specific test and device. Scenarios that exercise a live backend require an isolated test project and explicitly supplied configuration. The [backend guide](docs/backend.md) also describes the local SQL policy checks.
 
 ## Security considerations
+
+Supply only the project URL and client publishable key through the ignored local configuration file. An unconfigured live build fails validation. Demo mode requires no backend credentials.
 
 Keep privileged credentials in server-side secret storage. Flutter build defines are client-visible. Row-level security policies and RPC grants enforce permissions for database and Storage access. Keep signing material, local configuration, and test account details out of version control.
 
@@ -120,3 +162,7 @@ Keep privileged credentials in server-side secret storage. Flutter build defines
 - Expand two-account device tests for listing visibility and message delivery.
 - Verify password recovery and push delivery across supported mobile platforms.
 - Extend automated coverage for accessibility and interrupted uploads.
+
+## Licensing
+
+No reuse license has currently been provided. Contact the repository owner to request permission to reuse the project. Bundled sample image sources are documented in [asset sources](docs/asset-sources.md).
