@@ -1,0 +1,5 @@
+{
+  "APP_ENV": "development",
+  "SUPABASE_URL": "https://your-project.example.invalid",
+  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_replace_me"
+}

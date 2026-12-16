@@ -1,0 +1,2 @@
+create index conversation_read_states_last_read_message_fk_idx
+  on public.conversation_read_states (conversation_id, last_read_message_id);
