@@ -1,4 +1,4 @@
-# Atlantico Mobile Application
+# Atlantiko Mobile Application
 
 [![Flutter CI](https://github.com/OMAR-ALRIMAWI/Atlantico-Mobile-Application/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/OMAR-ALRIMAWI/Atlantico-Mobile-Application/actions/workflows/flutter-ci.yml)
 ![Flutter](https://img.shields.io/badge/Flutter-3.47.9-02569B)
@@ -8,7 +8,7 @@
 
 ## Project overview
 
-Atlantico is a mobile marketplace built with Flutter for finding local goods and services, managing listings, and contacting sellers. This public portfolio release includes the application, Supabase migrations, and automated tests. Explore the interface with synthetic demo data or connect a Supabase project you control.
+Atlantiko is a mobile marketplace built with Flutter for finding local goods and services, managing listings, and contacting sellers. This public portfolio release includes the application, Supabase migrations, and automated tests. Explore the interface with synthetic demo data or connect a Supabase project you control.
 
 ## Project status
 
@@ -26,9 +26,9 @@ These results were recorded while preparing this public release. Current CI resu
 | Push notification delivery | Not fully verified |
 | iOS build and execution | Not fully verified |
 
-## About Atlantico
+## About Atlantiko
 
-Atlantico brings products and service listings into a shared catalog. The same account can browse as a buyer and manage its own listings as a seller. The app includes English and Arabic localization and light and dark themes.
+Atlantiko brings products and service listings into a shared catalog. The same account can browse as a buyer and manage its own listings as a seller. The app includes English and Arabic localization and light and dark themes.
 
 ## Project objectives
 
@@ -93,21 +93,21 @@ Apply the checked-in migrations in order to a Supabase project you control. They
 
 Existing application captures show synthetic demo content. Their appearance may differ from the current build.
 
-<p align="center"><a href="docs/screenshots/login.png"><img src="docs/screenshots/login.png" width="220" alt="Sign-in"></a><br><em>Sign-in</em></p>
+<p align="center"><a href="docs/screenshots/login.png"><img src="docs/screenshots/login.png" width="220" alt="Atlantiko Sign-in"></a><br><em>Atlantiko · Sign-in</em></p>
 
-<p align="center"><a href="docs/screenshots/marketplace.png"><img src="docs/screenshots/marketplace.png" width="220" alt="Marketplace"></a><br><em>Marketplace</em></p>
+<p align="center"><a href="docs/screenshots/marketplace.png"><img src="docs/screenshots/marketplace.png" width="220" alt="Atlantiko Marketplace"></a><br><em>Atlantiko · Marketplace</em></p>
 
-<p align="center"><a href="docs/screenshots/category-listings.png"><img src="docs/screenshots/category-listings.png" width="220" alt="Category results"></a><br><em>Category results</em></p>
+<p align="center"><a href="docs/screenshots/category-listings.png"><img src="docs/screenshots/category-listings.png" width="220" alt="Atlantiko Category results"></a><br><em>Atlantiko · Category results</em></p>
 
-<p align="center"><a href="docs/screenshots/my-listings.png"><img src="docs/screenshots/my-listings.png" width="220" alt="My Listings"></a><br><em>My Listings</em></p>
+<p align="center"><a href="docs/screenshots/my-listings.png"><img src="docs/screenshots/my-listings.png" width="220" alt="Atlantiko My Listings"></a><br><em>Atlantiko · My Listings</em></p>
 
-<p align="center"><a href="docs/screenshots/create-listing.png"><img src="docs/screenshots/create-listing.png" width="220" alt="Create listing photos"></a><br><em>Create listing photos</em></p>
+<p align="center"><a href="docs/screenshots/create-listing.png"><img src="docs/screenshots/create-listing.png" width="220" alt="Atlantiko Create listing photos"></a><br><em>Atlantiko · Create listing photos</em></p>
 
-<p align="center"><a href="docs/screenshots/account.png"><img src="docs/screenshots/account.png" width="220" alt="Account"></a><br><em>Account</em></p>
+<p align="center"><a href="docs/screenshots/account.png"><img src="docs/screenshots/account.png" width="220" alt="Atlantiko Account"></a><br><em>Atlantiko · Account</em></p>
 
-<p align="center"><a href="docs/screenshots/listing-preview.png"><img src="docs/screenshots/listing-preview.png" width="220" alt="Listing preview"></a><br><em>Listing preview</em></p>
+<p align="center"><a href="docs/screenshots/listing-preview.png"><img src="docs/screenshots/listing-preview.png" width="220" alt="Atlantiko Listing preview"></a><br><em>Atlantiko · Listing preview</em></p>
 
-<p align="center"><a href="docs/screenshots/messaging.png"><img src="docs/screenshots/messaging.png" width="220" alt="Demo conversation"></a><br><em>Demo conversation</em></p>
+<p align="center"><a href="docs/screenshots/messaging.png"><img src="docs/screenshots/messaging.png" width="220" alt="Atlantiko Demo conversation"></a><br><em>Atlantiko · Demo conversation</em></p>
 
 ## Installation
 
